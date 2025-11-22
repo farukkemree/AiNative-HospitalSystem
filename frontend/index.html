@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Google Antigravity MHRS - Basit Randevu Sistemi</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Bootstrap Icons (sadece ikon için) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+  <style>
+    body {
+      background: radial-gradient(circle at top left, #e0f2fe, #eef2ff, #f9fafb);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      min-height: 100vh;
+    }
+
+    .card-custom {
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.10);
+      background: #ffffff;
+      padding: 24px;
+    }
+
+    h2 {
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: 0.03em;
+    }
+
+    .ga-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: #111827;
+      color: #f9fafb;
+    }
+
+    .ga-badge span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      display: inline-block;
+      background: linear-gradient(135deg, #34a853, #4285f4);
+    }
+
+    .sub-title {
+      color: #6b7280;
+      font-size: 0.95rem;
+    }
+
+    .section-title {
+      font-weight: 600;
+      color: #2563eb;
+    }
+
+    .section-title i {
+      margin-right: 6px;
+    }
+
+    .table-hover tbody tr:hover {
+      background-color: #eef2ff;
+    }
+
+    .btn-success {
+      background-color: #16a34a;
+      border-color: #16a34a;
+    }
+
+    .btn-success:hover {
+      background-color: #15803d;
+      border-color: #15803d;
+    }
+
+    .ga-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .ga-chip i {
+      font-size: 0.85rem;
+    }
+
+    .doctor-list-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #6b7280;
+    }
+
+    .doctor-list ul {
+      padding-left: 1.2rem;
+      margin-bottom: 0;
+      font-size: 0.8rem;
+      color: #4b5563;
+    }
+
+    .header-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #fbbc05, #ea4335);
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .logo-text-google {
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .logo-text-google span:nth-child(1) {
+      color: #4285f4;
+    }
+
+    .logo-text-google span:nth-child(2) {
+      color: #ea4335;
+    }
+
+    .logo-text-google span:nth-child(3) {
+      color: #fbbc05;
+    }
+
+    .logo-text-google span:nth-child(4) {
+      color: #34a853;
+    }
+  </style>
+</head>
+
+<body class="py-5">
+  <div class="container">
+    <!-- ÜST BAŞLIK / BRANDING -->
+    <div class="text-center mb-2">
+      <div class="ga-badge mb-2">
+        <span class="dot"></span>
+        AI-Native Health · Google Antigravity
+      </div>
+    </div>
+
+    <h2 class="text-center mb-1">
+      <span class="logo-text-google">
+        <span>G</span><span>o</span><span>o</span><span>g</span>le
+      </span>
+      Antigravity MHRS
+    </h2>
+
+    <p class="text-center sub-title mb-4">
+      Basit bir hastane randevu sistemi · Rails 8 API + Frontend demo
+    </p>
+
+    <div class="text-center mb-4">
+      <span class="ga-chip">
+        <i class="bi bi-cpu"></i> AI destekli geliştirme simülasyonu
+      </span>
+    </div>
+
+    <div class="row g-4">
+      <!-- SOL: Randevu Formu -->
+      <div class="col-lg-4">
+        <div class="card-custom h-100">
+          <h5 class="mb-3 section-title border-bottom pb-2">
+            <i class="bi bi-calendar-week"></i> Yeni Randevu Oluştur
+          </h5>
+
+          <div class="mb-3">
+            <label class="form-label small fw-bold text-muted">İSİM</label>
+            <input type="text" id="firstName" class="form-control" placeholder="Ad">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small fw-bold text-muted">SOYİSİM</label>
+            <input type="text" id="lastName" class="form-control" placeholder="Soyad">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small fw-bold text-muted">T.C. KİMLİK NO</label>
+            <input type="text" id="tc" class="form-control" placeholder="11 haneli TC">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small fw-bold text-muted">DOKTOR</label>
+            <select id="doctor" class="form-select">
+              <option value="">Doktor Seçiniz...</option>
+              <option value="Dr. John Smith">Dr. John Smith</option>
+              <option value="Dr. Emily Johnson">Dr. Emily Johnson</option>
+              <option value="Dr. Michael Lee">Dr. Michael Lee</option>
+              <option value="Dr. Anna Brown">Dr. Anna Brown</option>
+            </select>
+
+            <!-- Tüm doktorları listeleyen alan (videoda net gözüksün diye) -->
+            <div class="doctor-list mt-2">
+              <div class="doctor-list-title">Mevcut Doktorlar:</div>
+              <ul>
+                <li>Dr. John Smith</li>
+                <li>Dr. Emily Johnson</li>
+                <li>Dr. Michael Lee</li>
+                <li>Dr. Anna Brown</li>
+              </ul>
+            </div>
+          </div>
+
+          <button class="btn btn-success w-100 mt-2" onclick="randevuOlustur()">
+            Randevuyu Oluştur ✅
+          </button>
+
+          <div id="resultMessage" class="mt-3 text-center fw-bold small"></div>
+        </div>
+      </div>
+
+      <!-- SAĞ: Mevcut Randevular -->
+      <div class="col-lg-8">
+        <div class="card-custom h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+            <h5 class="m-0 text-success">
+              <span class="header-dot"></span> Mevcut Randevular
+            </h5>
+            <button class="btn btn-sm btn-light text-muted" onclick="loadAppointments()">
+              🔄 Yenile
+            </button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>İsim Soyisim</th>
+                  <th>Doktor</th>
+                </tr>
+              </thead>
+              <tbody id="apptList"></tbody>
+            </table>
+          </div>
+
+          <div id="emptyState" class="text-center text-muted mt-4" style="display:none;">
+            Henüz randevu bulunmuyor.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Backend API adresi
+    const API_URL = 'http://127.0.0.1:3000';
+
+    // Sayfa açılınca mevcut randevuları yükle
+    document.addEventListener('DOMContentLoaded', () => {
+      loadAppointments();
+    });
+
+    // Randevu oluşturma fonksiyonu
+    function randevuOlustur() {
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName = document.getElementById('lastName').value.trim();
+      const tc = document.getElementById('tc').value.trim();
+      const doctor = document.getElementById('doctor').value;
+
+      const msgDiv = document.getElementById('resultMessage');
+
+      // Basit doğrulama
+      if (!firstName || !lastName || !tc || !doctor) {
+        msgDiv.innerHTML =
+          '<span class="text-danger">Lütfen tüm alanları doldurun.</span>';
+        return;
+      }
+
+      fetch(`${API_URL}/appointments`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          appointment: {
+            first_name: firstName,
+            last_name: lastName,
+            tc: tc,
+            doctor: doctor
+          }
+        })
+      })
+        .then(res => {
+          if (!res.ok) throw new Error('Randevu kaydedilemedi');
+          return res.json();
+        })
+        .then(() => {
+          msgDiv.innerHTML =
+            '<span class="text-success">Randevu başarıyla oluşturuldu.</span>';
+
+          // Formu temizle
+          document.getElementById('firstName').value = '';
+          document.getElementById('lastName').value = '';
+          document.getElementById('tc').value = '';
+          document.getElementById('doctor').value = '';
+
+          loadAppointments();
+        })
+        .catch(err => {
+          console.error(err);
+          msgDiv.innerHTML =
+            '<span class="text-danger">Bir hata oluştu. Lütfen tekrar deneyin.</span>';
+        });
+    }
+
+    // Mevcut randevuları listeden çekip tabloya basma
+    function loadAppointments() {
+      fetch(`${API_URL}/appointments`)
+        .then(res => res.json())
+        .then(data => {
+          const tbody = document.getElementById('apptList');
+          const empty = document.getElementById('emptyState');
+
+          tbody.innerHTML = '';
+
+          if (!data || data.length === 0) {
+            empty.style.display = 'block';
+            return;
+          }
+
+          empty.style.display = 'none';
+
+          data.forEach(appt => {
+            const fullName = `${appt.first_name} ${appt.last_name}`;
+            const row = `
+              <tr>
+                <td>${fullName}</td>
+                <td>${appt.doctor}</td>
+              </tr>
+            `;
+            tbody.innerHTML += row;
+          });
+        })
+        .catch(err => console.error('Liste yüklenirken hata:', err));
+    }
+  </script>
+</body>
+
+</html>
